@@ -1,0 +1,167 @@
+/* Paleta de Cores e Reset */
+:root {
+    --preto-fundo: #0a0a0c;
+    --preto-card: #141418;
+    --azul-neon: #00d2ff;
+    --amarelo-alerta: #ffea00;
+    --texto-branco: #e0e0e0;
+    --vermelho-perigo: #ff4444;
+}
+
+body {
+    background-color: var(--preto-fundo);
+    color: var(--texto-branco);
+    font-family: 'Courier New', Courier, monospace;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.container {
+    max-width: 900px;
+    width: 100%;
+    text-align: center;
+}
+
+h1.titulo-oeste {
+    color: var(--azul-neon); 
+    font-size: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    padding-bottom: 15px;
+    margin-bottom: 30px;
+    text-shadow: 0 0 15px rgba(0, 210, 255, 0.6); /* Brilho neon azul */
+    text-align: center;
+}
+.subtitulo {
+    color: var(--azul-neon);
+    font-size: 1.2rem;
+    margin-top: 40px;
+    text-transform: uppercase;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #333;
+    width: 100%;
+    margin: 20px 0;
+}
+
+/* Formulário de Cadastro */
+.campo-cadastro {
+    background-color: var(--preto-card);
+    padding: 25px;
+    border-radius: 8px;
+    border: 1px solid #333;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    max-width: 800px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+input {
+    background: #1a1a20;
+    border: 1px solid var(--azul-neon);
+    color: white;
+    padding: 12px;
+    border-radius: 4px;
+    font-family: inherit;
+}
+
+input::placeholder {
+    color: #666;
+}
+
+/* Botões */
+button {
+    background-color: transparent;
+    color: var(--amarelo-alerta);
+    border: 1px solid var(--amarelo-alerta);
+    padding: 10px 15px;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: 0.3s;
+    font-family: inherit;
+}
+
+button:hover {
+    background-color: var(--amarelo-alerta);
+    color: var(--preto-fundo);
+    box-shadow: 0 0 15px var(--amarelo-alerta);
+}
+
+#btnRegistrar {
+    grid-column: span 2;
+    font-size: 1.1rem;
+    margin-top: 10px;
+}
+
+/* Listagem de Alvos (Cartazes) */
+.cartaz-oeste {
+    background-color: var(--preto-card);
+    border-left: 5px solid var(--azul-neon);
+    padding: 20px;
+    margin: 15px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 4px;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.cartaz-capturado {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-left: 5px solid #555;
+    padding: 15px;
+    margin: 10px 0;
+    color: #888;
+    display: flex;
+    justify-content: space-between;
+}
+
+.acoes {
+    display: flex;
+    gap: 10px;
+}
+
+.acoes button {
+    font-size: 0.8rem;
+    padding: 5px 10px;
+}
+
+/* Estilo específico para deletar */
+.acoes button:last-child {
+    border-color: var(--vermelho-perigo);
+    color: var(--vermelho-perigo);
+}
+
+.acoes button:last-child:hover {
+    background-color: var(--vermelho-perigo);
+    color: white;
+    box-shadow: 0 0 10px var(--vermelho-perigo);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+    .campo-cadastro {
+        grid-template-columns: 1fr;
+    }
+    #btnRegistrar {
+        grid-column: span 1;
+    }
+    .cartaz-oeste {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+}
